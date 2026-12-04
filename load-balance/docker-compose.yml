@@ -1,0 +1,21 @@
+services:
+  load_balancer:
+    build:
+      context: "./load-balance"
+    ports:
+      - "8080:80"
+    depends_on:
+      - server1
+      - server2
+
+  server1:
+    build:
+      context: "./server 1"
+    expose:
+      - "9000"
+
+  server2:
+    build:
+      context: "./server 2"
+    expose:
+      - "9000"
